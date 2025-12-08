@@ -1,0 +1,539 @@
+/* @imports (such as fonts) */
+@import url("https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Tomorrow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+/*
+
+*****************     TABLE  OF  CONTENTS     *****************
+
+- Use CTRL + F or Command (⌘) + F and "[NAME]" without ""
+- Then click on the downward arrow " ↓ " to navigate to it.
+
+* [VARIABLES]
+* [RESETS]
+* [GENERAL STYLING]
+* [JS CLASS]
+* [HEADER + NAVBAR]
+* [BURGER MENU]
+* [BUTTONS] *
+* [FOOTER]
+* [ICONS]
+* [DESKTOP MEDIA STYLING]
+* [HOVER EFFECTS]
+* [DESKTOP HEADER + NAVBAR]
+* [DESKTOP FOOTER]
+
+*/
+
+/* [VARIABLES] */
+
+:root {
+  /* Colors */
+  --color-primary: #1b1b1b;
+  /* Background Color + Text Color */
+  --color-secondary: #f5f5f5;
+  /* Background Color + Text Color */
+  --color-tertiary: #cfd3d4;
+  /* Misc Color */
+  --color-tertiary-alt: #a3abad;
+  /* Misc Color */
+  --color-accent: #ff8000;
+  /* Accent Color */
+  --color-accent-alt: #e60505;
+  /* Accent Color */
+  /* Fonts */
+  --font-family-display: "Tomorrow", sans-serif;
+  --font-family-sans: "Barlow", serif;
+  /* Font Sizes */
+  --fs-xsm: clamp(0.64rem, -0.01vi + 0.64rem, 0.63rem);
+  --fs-sm: clamp(0.8rem, 0.08vi + 0.78rem, 0.84rem);
+  --fs-base: clamp(1rem, 0.22vi + 0.95rem, 1.13rem);
+  --fs-md: clamp(1.25rem, 0.43vi + 1.15rem, 1.5rem);
+  --fs-lg: clamp(1.56rem, 0.76vi + 1.39rem, 2rem);
+  --fs-xl: clamp(1.95rem, 1.24vi + 1.67rem, 2.66rem);
+  --fs-2xl: clamp(2.44rem, 1.93vi + 2.01rem, 3.55rem);
+  --fs-3xl: clamp(3.05rem, 2.93vi + 2.39rem, 4.73rem);
+  --fs-4xl: clamp(3.81rem, 4.34vi + 2.84rem, 6.31rem);
+  /* Spacing Variables */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 5rem;
+}
+
+/* [RESETS] */
+
+/* Everything in HTML remains in Border-Box, even in alternate states */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Resets default Margin and Padding to 0 */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Smooth Scrolling when (and if) you scroll */
+html:focus-within {
+  scroll-behavior: smooth;
+}
+
+/* Resets input, btn, textarea and select default properties found in Firefox Defaults list */
+input,
+button,
+textarea,
+select {
+  appearance: auto;
+  display: inline-block;
+  border: none;
+  background: none;
+  outline: none;
+  padding-block: 0;
+  padding-inline: 0;
+}
+
+/* Removes focus-effect (outline-effect) of input, select, btn and textarea */
+input:focus,
+select:focus,
+button:focus,
+textarea:focus {
+  outline: none;
+}
+
+/****** Removes "up / down" icon on input of type="number" ********/
+/* For Chrome, Safari, and Edge */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* For Firefox */
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* 
+  - Makes text-decoration on links not go through letters like "g"
+  - Removes underline on links
+*/
+a {
+  text-decoration-skip-ink: auto;
+  text-decoration: none;
+}
+
+/* 
+  - Sets the default color of links in various states to be the color specified in other rulesets / parent elements
+  - Disabled by default (uncomment to enable if needed)  
+*/
+/* 
+a:visited,
+a:active,
+a:hover {
+  color: initial;
+}
+*/
+
+/* Removes list-style bulletpoints etc. */
+li {
+  list-style: none;
+}
+
+/* [GENERAL STYLING] */
+
+/* No sideways scroll, scroll on y-axis when overflow, height 100% of parent*/
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: 100%;
+}
+
+/* Body has min-height at 100vh (takes up full height of viewport), and content is flexed, in column direction */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 
+- Flex and center contents within main. Flex grow to fill whitespace (if there is any, e.g. below footer)
+- Gap between elements, add padding to main container
+- Enable y-axis scroll, add background color
+*/
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  gap: var(--space-lg);
+  padding: var(--space-2xl) var(--space-md);
+  overflow-y: auto;
+  background-color: var(--color-secondary);
+}
+
+/* Imgs always take up their full size and are block elements, with rounding */
+img {
+  max-width: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: var(--space-md);
+}
+
+/* 
+  - Standard styling for icons
+  - Display is inline-block - 
+  - (to make it behave like a block element, but still be inline, so it can be placed in text without breaking the line)
+  - Background size is set to contain (so it doesn't stretch the icon)
+  - Background repeat is set to no-repeat (so it doesn't repeat the icon)
+  - Background position is set to center (so it is centered in the icon container)
+*/
+i {
+  display: inline-block;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* 
+  - Default Heading and Bodytext behavior 
+  - Text will wrap, if it can't fit its full width in the container
+  - Overflow will break words, so they don't overflow the container 
+  - Hyphens will be added to words that are too long to fit in the container
+  - Line height is set to 150% (1.5x the font size) (in accordance to WebDev book we are using)
+*/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p, 
+a {
+  text-wrap: wrap;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  line-height: 150%;
+}
+
+/* Links and Headings Font Family */
+a,
+li,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family-display);
+  color: var(--color-primary);
+}
+
+/* Bodytext Font Family and Size*/
+p {
+  font-family: var(--font-family-sans);
+  font-size: var(--fs-base);
+  color: var(--color-primary);
+}
+
+/* Italic text, if applied as a class */
+.italic {
+  font-style: italic;
+}
+
+/* Font family for input, button, select, textarea */
+input,
+button,
+select,
+textarea {
+  font-family: var(--font-family-display);
+}
+
+/* Label Font Styling (Display : Inline-Block so it doesn't break other texts) */
+label {
+  display: inline-block;
+  font-family: var(--font-family-sans);
+}
+
+/* [JS CLASS] */
+
+/* Hides content, default state of toggleable*/
+.toggleable {
+  display: none!important;
+  transition: all 1s ease-in-out;
+}
+
+/* Shows content when toggleable is in active state */
+.toggleable.active {
+  display: block!important;
+  transition: all 1s ease-in-out;
+}
+
+/* Hides content */
+.hideElement {
+  display: none!important;
+  transition: all 1s ease-in-out;
+}
+
+/* Shows content */
+.showElement {
+  display: block!important;
+  transition: all 1s ease-in-out;
+}
+
+/* Fades In content */
+.fadeIn {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Fades Out content */
+.fadeOut {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* [HEADER + NAVBAR] */
+/* Header pos and width size */
+header {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-tertiary-alt);
+}
+nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  position: relative;
+  max-width: 1920px;
+  padding: var(--space-sm) var(--space-xl);
+  gap: var(--space-md);
+  margin: 0 auto;
+  width: 100%;
+  background-color: var(--color-tertiary-alt);
+}
+
+.navLeft,
+.navRight {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.navLeft li a,
+.navRight li a,
+.navBurgerMenu li a {
+  color: var(--color-primary);
+  font-size: var(--fs-md);
+  font-weight: 500;
+}
+
+.navLeft {
+  justify-self: start;
+  display: none;
+}
+
+.logoIcon {
+  justify-self: center;
+}
+
+.navRight {
+  justify-self: end;
+}
+
+/* [BURGER MENU] */
+/* Styling for burgerMenu Container */
+
+.navBurgerMenu {
+  display: none;
+}
+
+.navBurgerMenu.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: var(--color-tertiary-alt);
+  padding: var(--space-md) 0rem;
+  gap: var(--space-lg);
+  border-block: 2px solid var(--color-primary);
+  z-index: 500;
+}
+
+/* [FOOTER] */
+footer {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-tertiary-alt);
+}
+
+.footerContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 1920px;
+  padding: var(--space-2xl) var(--space-xl);
+  margin: 0 auto;
+}
+
+.logo i {
+  width: clamp(12rem, 10.435rem + 6.957vw, 16rem);
+  height: clamp(13.333rem, 11.594rem + 7.729vw, 17.778rem);
+}
+
+.footerText h6 {
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  margin-bottom: var(--space-sm);
+}
+
+.footerText p {
+  font-weight: 400;
+  padding-left: var(--space-md);
+}
+
+.footerText p:not(:last-child) {
+  margin-bottom: var(--space-sm);
+}
+
+.socialMedia {
+  display: flex;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-md);
+}
+
+.authorText {
+  position: absolute;
+  bottom: 5%;
+  font-size: var(--fs-sm);
+  color: var(--color-primary);
+}
+
+/* [BUTTONS] */
+
+.ctaBtn, .ctaBtnAlt, .asideBtn {
+  border-radius: var(--space-sm);
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  font-weight: 600!important;
+  font-family: var(--font-family-display);
+  font-size: var(--fs-base)!important;
+  text-transform: uppercase;
+  width: fit-content;
+  height: fit-content;
+}
+
+.ctaBtn, .asideBtn {
+  padding: var(--space-md);
+}
+
+.ctaBtnAlt {
+  display: inline-block;
+  padding: 0.75rem var(--space-md);
+}
+
+/* [ICONS] */
+.logoIcon {
+  width: clamp(4rem, 3.217rem + 3.478vw, 6rem);
+  height: clamp(4.444rem, 3.575rem + 3.865vw, 6.667rem);
+  background-image: url(../MEDIA/SVG/bytebear-logo.svg);
+}
+
+.githubIcon {
+  width: clamp(4rem, 3.609rem + 1.739vw, 5rem);
+  height: clamp(4rem, 3.609rem + 1.739vw, 5rem);
+  background-image: url(../MEDIA/SVG/logo-github.svg);
+}
+
+.linkedinIcon {
+  width: clamp(4rem, 3.609rem + 1.739vw, 5rem);
+  height: clamp(4rem, 3.609rem + 1.739vw, 5rem);
+  background-image: url(../MEDIA/SVG/logo-linkedin.svg);
+}
+
+.burgerBtn {
+  width: clamp(1.875rem, 1.429rem + 1.19vw, 2.5rem);
+  height: clamp(1.875rem, 1.429rem + 1.19vw, 2.5rem);
+  background-image: url(../MEDIA/SVG/burger-open.svg);
+}
+
+.burgerBtn.active {
+  width: clamp(1.875rem, 1.429rem + 1.19vw, 2.5rem);
+  height: clamp(1.875rem, 1.429rem + 1.19vw, 2.5rem);
+  background-image: url(../MEDIA/SVG/burger-closed.svg);
+}
+
+.searchIcon {
+  width: clamp(1.875rem, 1.429rem + 1.19vw, 2.5rem);
+  height: clamp(1.875rem, 1.429rem + 1.19vw, 2.5rem);
+  background-image: url(../MEDIA/SVG/search-icon.svg);
+}
+
+.dropdownArrowRight {
+  width: var(--space-xl);
+  height: var(--space-xl);
+  background-image: url(../MEDIA/SVG/arrow-right.svg);
+}
+
+.dropdownArrowDown {
+  width: var(--space-xl);
+  height: var(--space-xl);
+  background-image: url(../MEDIA/SVG/arrow-down.svg);
+}
+
+/* [DESKTOP MEDIA STYLING] */
+
+@media screen and (min-width: 801px) {
+
+  /* [HOVER EFFECTS] */
+
+  /* Set all cursor hovers on buttons to be pointers */
+  button:hover, img:hover, i:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+  }
+  
+  .navBurgerMenu li:hover,
+  .navLeft li:hover,
+  .navRight li:hover {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+  }
+
+  /* [DESKTOP HEADER + NAVBAR] */
+  .burgerBtn {
+    display: none;
+  }
+
+  .navLeft,
+  .navRight {
+    display: flex;
+    gap: var(--space-lg);
+  }
+
+  /* [DESKTOP FOOTER] */
+  .socialMedia {
+    flex-direction: column;
+    margin-bottom: 0rem;
+  }
+
+}
+
+@media screen and (min-width: 1100px) {
+  .footerText {
+    margin-right: 30%;
+  }
+}

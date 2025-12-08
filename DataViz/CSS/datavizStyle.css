@@ -1,0 +1,59 @@
+/*
+.movieContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80%;
+  height: clamp(18.75rem, 12.2595rem + 28.8465vw, 46.875rem);
+  background-color: CornflowerBlue;
+  border-radius: 2rem;
+}
+*/
+
+.vidContainer {
+  position: relative;
+}
+
+#toggleBtn {
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+}
+
+#nextEpBtn {
+  position: absolute;
+  bottom: 20%;
+  right: 20%;
+  overflow: hidden;
+}
+
+#nextEpBtn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  pointer-events: none;
+  transition: none;
+}
+
+.buttonAnim::after {
+  animation-name: buttonAnim_kf;
+  animation-duration: 6s;
+  animation-iteration-count: 1;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes buttonAnim_kf {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+

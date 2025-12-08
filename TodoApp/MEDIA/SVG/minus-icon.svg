@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 367.99 48">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g id="minus-icon">
+      <path class="cls-1" d="M360.96,40.97c-4.34,4.34-10.34,7.03-16.97,7.03H24C10.75,48,0,37.26,0,24,0,10.75,10.75,0,24,0h319.99c13.25,0,24,10.75,24,24,0,6.63-2.69,12.63-7.03,16.97Z"/>
+    </g>
+  </g>
+</svg>

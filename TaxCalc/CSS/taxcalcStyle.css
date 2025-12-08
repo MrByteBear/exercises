@@ -1,0 +1,27 @@
+.randomNumForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.randomNumForm div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+#numberContainer, #taxContainer {
+  background-color: var(--color-tertiary);
+  padding: var(--space-sm);
+  width: 6rem;
+  text-align: center;
+  border: 2px solid var(--color-primary);
+}
+
+#generateBtn {
+  padding: 0.5rem 0.75rem;
+}
+

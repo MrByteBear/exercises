@@ -1,0 +1,9 @@
+:root {
+  --hsl-bg: hsl(224, 52%, 11%);
+}
+
+.dynamicBG {
+  width: 100%;
+  height: clamp(25rem, 16.346rem + 38.462vw, 62.5rem);
+  background-color: var(--hsl-bg);
+}

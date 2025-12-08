@@ -1,0 +1,5 @@
+#.vscode settings folder
+.vscode
+
+# macOS-specific files
+.DS_Store
